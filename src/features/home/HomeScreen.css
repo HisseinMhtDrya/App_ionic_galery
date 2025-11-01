@@ -1,0 +1,115 @@
+.home-content {
+  --background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --color: #ffffff;
+  padding: 20px;
+}
+
+.welcome-section {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  color: white;
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.9) 0%, rgba(22, 33, 62, 0.9) 100%);
+  border-radius: 15px;
+  margin: 1rem 0 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-section h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.welcome-section p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Cartes d'action */
+.action-card {
+  margin: 1rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.action-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.action-card ion-card-header {
+  padding: 1.5rem 1.5rem 0.5rem;
+}
+
+.action-card ion-card-title {
+  display: flex;
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.action-card .card-icon {
+  margin-right: 10px;
+  font-size: 1.6rem;
+  color: #4facfe;
+}
+
+.action-card ion-card-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.action-card ion-card-content {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0 1.5rem 1.5rem;
+}
+
+/* Styles pour les écrans larges */
+@media (min-width: 768px) {
+  .welcome-section {
+    padding: 3rem 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+  }
+  
+  .welcome-section h1 {
+    font-size: 2.5rem;
+  }
+  
+  .welcome-section p {
+    font-size: 1.2rem;
+  }
+  
+  .action-card {
+    margin: 1.5rem 0;
+  }
+}
+
+/* Animation au chargement */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.action-card {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.action-card:nth-child(2) {
+  animation-delay: 0.2s;
+}

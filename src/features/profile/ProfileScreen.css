@@ -1,0 +1,239 @@
+.profile-content {
+  --background: #f8f9ff;
+  --padding-top: 0;
+  --padding-bottom: 20px;
+}
+
+/* En-tête du profil */
+.profile-header {
+  background: linear-gradient(135deg, #4a90e2 0%, #3a7bc8 100%);
+  padding: 2rem 1.5rem 1.5rem;
+  color: white;
+  text-align: center;
+  border-radius: 0 0 30px 30px;
+  margin-bottom: 1.5rem;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Conteneur de l'avatar */
+.avatar-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Style de l'avatar */
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Style de l'avatar par défaut */
+.default-avatar {
+  font-size: 4.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bouton de l'appareil photo */
+.camera-button {
+  --border-radius: 50%;
+  --padding-start: 0.5rem;
+  --padding-end: 0.5rem;
+  --background: #4a90e2;
+  --background-hover: #3a7bc8;
+  --background-activated: #2c6cb0;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  height: 40px;
+  --box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.camera-button:hover {
+  transform: scale(1.1);
+}
+
+/* Informations du profil */
+.profile-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: white;
+}
+
+.profile-email {
+  margin: 0 0 1.5rem;
+  opacity: 0.9;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Statistiques */
+.stats-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  min-width: 100px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.stat-item:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Liste des actions */
+.profile-actions {
+  background: transparent;
+  margin: 0 1rem 2rem;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.action-item {
+  --background: white;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 12px;
+  --min-height: 56px;
+  --background-hover: #f5f7ff;
+  --background-activated: #edf0ff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.action-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.action-icon {
+  font-size: 1.4rem;
+  color: #4a90e2;
+  margin-right: 12px;
+  background: rgba(74, 144, 226, 0.1);
+  padding: 8px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.action-item:hover .action-icon {
+  background: rgba(74, 144, 226, 0.2);
+  transform: scale(1.05);
+}
+
+.logout-icon {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.action-item:hover .logout-icon {
+  background: rgba(255, 107, 107, 0.2);
+}
+
+/* Pied de page */
+.profile-footer {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 1rem;
+  color: #7f8c8d;
+  font-size: 0.85rem;
+}
+
+.member-since {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 0.5rem;
+}
+
+.footer-icon {
+  font-size: 1rem;
+  color: #4a90e2;
+}
+
+.app-version {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Animation pour le chargement */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-header, .profile-actions, .profile-footer {
+  animation: fadeIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.profile-actions {
+  animation-delay: 0.1s;
+}
+
+.profile-footer {
+  animation-delay: 0.2s;
+}
+
+/* Style pour le bouton des paramètres dans la barre d'outils */
+.settings-button {
+  --padding-start: 0.5rem;
+  --padding-end: 0.5rem;
+  --border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  --background: rgba(255, 255, 255, 0.15);
+  --background-hover: rgba(255, 255, 255, 0.25);
+  --background-activated: rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  color: white;
+}
+
+.settings-button:hover {
+  transform: scale(1.1);
+}

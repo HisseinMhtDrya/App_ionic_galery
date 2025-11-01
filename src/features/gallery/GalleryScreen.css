@@ -1,0 +1,236 @@
+.gallery-content {
+  --background: #f5f6fa;
+  --padding-top: 10px;
+  --padding-bottom: 20px;
+}
+
+/* Style pour la grille de photos */
+.photo-grid {
+  padding: 8px;
+}
+
+.photo-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%; /* Crée un conteneur carré */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 16px;
+  background-color: #fff;
+}
+
+.photo-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.photo-container:hover .gallery-photo {
+  transform: scale(1.05);
+}
+
+.photo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 10px;
+}
+
+.photo-container:hover .photo-overlay {
+  opacity: 1;
+}
+
+.delete-button {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  --background: rgba(255, 255, 255, 0.2);
+  --background-hover: rgba(255, 255, 255, 0.3);
+  --background-activated: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.delete-button:hover {
+  --background: rgba(255, 99, 71, 0.7);
+  transform: scale(1.1);
+}
+
+/* Style pour l'état vide de la galerie */
+.empty-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  text-align: center;
+  padding: 20px;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  color: #4a90e2;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+
+.empty-gallery h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 0.5rem;
+}
+
+.empty-gallery p {
+  color: #7f8c8d;
+  margin: 0 0 2rem;
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+.empty-gallery ion-button {
+  --padding-start: 1.5rem;
+  --padding-end: 1.5rem;
+  --border-radius: 30px;
+  --box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+  font-weight: 500;
+  text-transform: none;
+  --background: #4a90e2;
+  --background-hover: #3a7bc8;
+  --background-activated: #2c6cb0;
+}
+
+/* Style pour le bouton de l'appareil photo dans la barre d'outils */
+.camera-button {
+  --padding-start: 0.5rem;
+  --padding-end: 0.5rem;
+  --border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  --background: rgba(255, 255, 255, 0.15);
+  --background-hover: rgba(255, 255, 255, 0.25);
+  --background-activated: rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.camera-button:hover {
+  transform: scale(1.1);
+}
+
+/* Animation pour le chargement des photos */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.photo-container {
+  animation: fadeIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+/* Délais d'animation pour chaque élément */
+.photo-container:nth-child(1) { animation-delay: 0.05s; }
+.photo-container:nth-child(2) { animation-delay: 0.1s; }
+.photo-container:nth-child(3) { animation-delay: 0.15s; }
+.photo-container:nth-child(4) { animation-delay: 0.2s; }
+.photo-container:nth-child(5) { animation-delay: 0.25s; }
+.photo-container:nth-child(6) { animation-delay: 0.3s; }
+.photo-container:nth-child(7) { animation-delay: 0.35s; }
+.photo-container:nth-child(8) { animation-delay: 0.4s; }
+
+/* Style pour le conteneur du bouton */
+.camera-button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  padding: 20px 0;
+  background-color: var(--ion-background-color);
+}
+
+/* Style pour le bouton de caméra */
+.camera-button {
+  --background: var(--ion-color-primary);
+  --background-hover: var(--ion-color-primary-shade);
+  --color: white;
+  --border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  margin: 0 auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Style pour l'icône de la caméra */
+.camera-button ion-icon {
+  font-size: 24px;
+}
+
+/* Style pour les images de la galerie */
+.gallery-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.gallery-photo:hover {
+  transform: scale(1.02);
+}
+
+/* Style pour le bouton de suppression */
+.delete-button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  --border-radius: 50%;
+  --background: rgba(255, 255, 255, 0.8);
+}
+
+/* Style pour le conteneur de photo */
+.photo-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%; /* Pour un carré parfait */
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.photo-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
